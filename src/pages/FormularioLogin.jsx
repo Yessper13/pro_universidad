@@ -10,6 +10,7 @@ const LoginRegister = () => {
     const [usuarioInput, setUsuarioInput] = useState("");
     const [contrasena, setContrasena] = useState("");
     const [error, setError] = useState("");
+    const [messageType, setMessageType] = useState('danger'); // 'danger' or 'success'
     const [cargando, setCargando] = useState(false);
 
     // Estados para registro
@@ -44,6 +45,7 @@ const LoginRegister = () => {
 
         if (!usuarioInput || !contrasena) {
             setError("Por favor llena todos los campos.");
+            setMessageType('danger');
             setCargando(false);
             return;
         }
@@ -73,10 +75,12 @@ const LoginRegister = () => {
                 }
             } else {
                 setError("Usuario o contraseña incorrectos.");
+                setMessageType('danger');
             }
         } catch (err) {
             console.error("Error al iniciar sesión:", err);
             setError("Usuario o contraseña incorrectos o servidor no disponible.");
+            setMessageType('danger');
         } finally {
             setCargando(false);
         }
@@ -98,6 +102,7 @@ const LoginRegister = () => {
         // Validar campos obligatorios (CORREGIDO - sin username)
         if (!registerData.nombre || !registerData.correo || !registerData.contraseña || !registerData.rol || !registerData.estado) {
             setError("Por favor llena todos los campos.");
+            setMessageType('danger');
             setCargando(false);
             return;
         }
@@ -110,6 +115,7 @@ const LoginRegister = () => {
             console.log("Usuario registrado:", respuesta.data);
             
             setError("¡Registro exitoso! Ahora puedes iniciar sesión.");
+            setMessageType('success');
             setIsLogin(true);
             
             // Limpiar formulario de registro
@@ -129,6 +135,7 @@ const LoginRegister = () => {
             } else {
                 setError("Error de conexión. Verifica que el servidor esté ejecutándose.");
             }
+            setMessageType('danger');
         } finally {
             setCargando(false);
         }
@@ -151,85 +158,87 @@ const LoginRegister = () => {
                 </div>
 
                 <div className={`contenedor__login-register ${isLogin ? 'login' : 'register'}`}>
-                    {error && <p className="text-danger text-center mb-3">{error}</p>}
+                    {error && <p className={`text-${messageType} text-center mb-3`}>{error}</p>}
                     
-                    {isLogin ? (
-                        <form onSubmit={manejarLogin} className="formulario__login">
-                            <h2>Iniciar Sesión</h2>
-                            <input 
-                                type="text" 
-                                name="usuario"
-                                placeholder="Usuario" 
-                                value={usuarioInput} 
-                                onChange={(e) => setUsuarioInput(e.target.value)} 
-                                required 
-                            />
-                            <input 
-                                type="password" 
-                                name="contrasena"
-                                placeholder="Contraseña" 
-                                value={contrasena} 
-                                onChange={(e) => setContrasena(e.target.value)} 
-                                required 
-                            />
-                            <button type="submit" disabled={cargando}>
-                                {cargando ? "Cargando..." : "Entrar"}
-                            </button>
-                        </form>
-                    ) : (
-                        <form onSubmit={handleRegisterSubmit} className="formulario__register">
-                            <h2>Regístrarse</h2>
-                            <input 
-                                type="text" 
-                                name="nombre"        
-                                placeholder="Nombre completo" 
-                                value={registerData.nombre} 
-                                onChange={handleRegisterChange} 
-                                required 
-                            />
-                            <input 
-                                type="email" 
-                                name="correo"        
-                                placeholder="Correo Electronico" 
-                                value={registerData.correo} 
-                                onChange={handleRegisterChange} 
-                                required 
-                            />
-                            <input 
-                                type="password" 
-                                name="contraseña"    
-                                placeholder="Contraseña" 
-                                value={registerData.contraseña} 
-                                onChange={handleRegisterChange} 
-                                required 
-                            />
-                            <select 
-                                name="rol" 
-                                value={registerData.rol} 
-                                onChange={handleRegisterChange} 
-                                required
-                            >
-                                <option value="">Selecciona un rol</option>
-                                <option value="Docente">Docente</option>
-                                <option value="Estudiante">Estudiante</option>
-                                <option value="Empresario">Empresario</option>
-                                <option value="Administrador">Administrador</option>
-                            </select>
-                            <select 
-                                name="estado" 
-                                value={registerData.estado} 
-                                onChange={handleRegisterChange} 
-                                required
-                            >
-                                <option value="">Selecciona un estado</option>
-                                <option value="Activo">Activo</option>
-                                <option value="Inactivo">Inactivo</option>
-                            </select>
-                            <button type="submit" disabled={cargando}>
-                                {cargando ? "Cargando..." : "Regístrarse"}
-                            </button>
-                        </form>
-                    )}
+                    <div className="toggle-form-btn" onClick={() => setIsLogin(!isLogin)}>
+                        {isLogin ? "No tienes cuenta? Regístrate" : "Ya tienes cuenta? Inicia sesión"}
+                    </div>
+
+                    <form onSubmit={manejarLogin} className="formulario__login">
+                        <h2>Iniciar Sesión</h2>
+                        <input
+                            type="text"
+                            name="usuario"
+                            placeholder="Usuario"
+                            value={usuarioInput}
+                            onChange={(e) => setUsuarioInput(e.target.value)}
+                            required
+                        />
+                        <input
+                            type="password"
+                            name="contrasena"
+                            placeholder="Contraseña"
+                            value={contrasena}
+                            onChange={(e) => setContrasena(e.target.value)}
+                            required
+                        />
+                        <button type="submit" disabled={cargando}>
+                            {cargando ? "Cargando..." : "Entrar"}
+                        </button>
+                    </form>
+
+                    <form onSubmit={handleRegisterSubmit} className="formulario__register">
+                        <h2>Regístrarse</h2>
+                        <input
+                            type="text"
+                            name="nombre"
+                            placeholder="Nombre completo"
+                            value={registerData.nombre}
+                            onChange={handleRegisterChange}
+                            required
+                        />
+                        <input
+                            type="email"
+                            name="correo"
+                            placeholder="Correo Electronico"
+                            value={registerData.correo}
+                            onChange={handleRegisterChange}
+                            required
+                        />
+                        <input
+                            type="password"
+                            name="contraseña"
+                            placeholder="Contraseña"
+                            value={registerData.contraseña}
+                            onChange={handleRegisterChange}
+                            required
+                        />
+                        <select
+                            name="rol"
+                            value={registerData.rol}
+                            onChange={handleRegisterChange}
+                            required
+                        >
+                            <option value="">Selecciona un rol</option>
+                            <option value="Docente">Docente</option>
+                            <option value="Estudiante">Estudiante</option>
+                            <option value="Empresario">Empresario</option>
+                            <option value="Administrador">Administrador</option>
+                        </select>
+                        <select
+                            name="estado"
+                            value={registerData.estado}
+                            onChange={handleRegisterChange}
+                            required
+                        >
+                            <option value="">Selecciona un estado</option>
+                            <option value="Activo">Activo</option>
+                            <option value="Inactivo">Inactivo</option>
+                        </select>
+                        <button type="submit" disabled={cargando}>
+                            {cargando ? "Cargando..." : "Regístrarse"}
+                        </button>
+                    </form>
                 </div>
             </div>
         </main>

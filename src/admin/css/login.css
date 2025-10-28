@@ -136,6 +136,14 @@ main{
 .contenedor_login_register form button,
 .contenedor__login-register form button{
     padding: 10px 40px;
+}
+
+.text-danger {
+    color: #dc3545;
+}
+
+.text-success {
+    color: #28a745;
     margin-top: 40px;
     border-radius: 10px;
     border: none;
@@ -207,6 +215,10 @@ main{
     outline: none;
 }
 
+.toggle-form-btn {
+    display: none;
+}
+
 .formulario_pedido{
     opacity: 1;
     display: block;
@@ -214,19 +226,32 @@ main{
 
 /* Preserve original login/register rules and animations (to match JSX expectations) */
 .contenedor__login-register.login .formulario__login {
-    display: block;
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
 }
 
 .contenedor__login-register.login .formulario__register {
-    display: none;
+    opacity: 0;
+    transform: translateX(-100%);
+    pointer-events: none;
 }
 
 .contenedor__login-register.register .formulario__login {
-    display: none;
+    opacity: 0;
+    transform: translateX(100%);
+    pointer-events: none;
 }
 
 .contenedor__login-register.register .formulario__register {
-    display: block;
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+}
+
+.formulario__login,
+.formulario__register {
+    transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
 /* Animaciones */
@@ -262,40 +287,81 @@ main{
 }
 
 
-@media screen and (max-width: 850px){
-
-    main{
+@media screen and (max-width: 850px) {
+    main {
         margin-top: 50px;
     }
 
-    .caja_trasera,
-    .caja__trasera{
+    .caja__trasera {
         max-width: 350px;
         height: 300px;
         flex-direction: column;
         margin: auto;
     }
 
-    .caja_trasera div,
-    .caja__trasera div{
-        margin: 0px;
+    .caja__trasera div {
+        margin: 0;
         position: absolute;
     }
 
-
-    /*Formularios*/
-
-    .contenedor__login-register,
-    .contenedor_login_register{
+    .contenedor__login-register {
         top: -10px;
         left: -5px;
         margin: auto;
     }
 
-    .contenedor__login-register form,
-    .contenedor_login_register form{
+    .contenedor__login-register form {
         position: relative;
     }
+}
 
+/* New responsive styles */
+@media screen and (max-width: 768px) {
+    main {
+        padding: 10px;
+        margin-top: 20px;
+    }
 
+    .contenedor__todo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .caja__trasera {
+        display: none; /* Ocultar la caja trasera en pantallas pequeñas */
+    }
+
+    .contenedor__login-register {
+        position: static;
+        top: auto;
+        left: auto;
+        width: 90%;
+        max-width: 400px;
+        margin-top: 20px;
+        transition: none; /* Desactivar transiciones en pantallas pequeñas */
+    }
+
+    .contenedor__login-register form {
+        padding: 40px 20px;
+    }
+
+    .formulario__login,
+    .formulario__register {
+        display: block; /* Mostrar ambos formularios */
+    }
+
+    .formulario__register {
+        margin-top: 20px; /* Espacio entre formularios */
+    }
+
+    /* Agrega un botón para alternar entre login y registro si es necesario */
+    .toggle-form-btn {
+        display: block;
+        text-align: center;
+        margin-top: 10px;
+        cursor: pointer;
+        color: #2b2be6;
+        text-decoration: underline;
+    }
 }
